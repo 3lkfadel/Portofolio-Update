@@ -1,0 +1,612 @@
+/* ===============================
+   RESET & VARIABLES
+================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-main: #0f0c1d;
+  --bg-section: #16122b;
+  --bg-card: #1d1938;
+  --primary: #7c6cff;
+  --primary-light: #a89cff;
+  --text-main: #ffffff;
+  --text-muted: #b6b3d6;
+  --accent: #ffd86b;
+  --radius: 14px;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* ===============================
+   GLOBAL
+================================ */
+.section {
+  padding: 100px 8%;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+}
+
+p {
+  color: var(--text-muted);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 26px;
+  border-radius: var(--radius);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .3s ease;
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(124,108,255,.4);
+}
+
+.btn.secondary {
+  border: 1px solid var(--primary);
+  color: var(--primary-light);
+}
+
+.btn.secondary:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ===============================
+   HERO
+================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(circle at top, #1c1740, var(--bg-main));
+}
+
+.hero-content {
+  width: 100%;
+  padding: 0 8%;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* ⬅️ CHANGE ICI */
+  align-items: center;
+  gap: 60px;
+}
+
+.hero-avatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.hero-title {
+  font-size: 3.4rem;
+  margin-bottom: 20px;
+}
+
+.hero-title span {
+  color: var(--primary);
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  margin-bottom: 35px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 50%;
+}
+
+/* Avatar glow */
+.hero-avatar {
+  position: relative;
+}
+
+.hero-avatar::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,108,255,.35), transparent 70%);
+  animation: pulse 4s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); opacity: .6; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+/* ===============================
+   ABOUT
+================================ */
+.about {
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+/* ===============================
+   SKILLS
+================================ */
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.skill-card {
+  background: var(--bg-card);
+  padding: 30px;
+  border-radius: var(--radius);
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,.4);
+}
+
+.skill-icon img {
+  width: 42px;
+}
+
+.skill-level {
+  display: inline-block;
+  font-size: .85rem;
+  color: var(--accent);
+  margin: 6px 0;
+}
+
+/* ===============================
+   GRID (Services / Projects)
+================================ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: 30px;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 30px;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,.4);
+}
+
+/* ===============================
+   EXPERIENCE
+================================ */
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.experience-item {
+  background: var(--bg-card);
+  padding: 35px;
+  border-radius: var(--radius);
+  border-left: 4px solid var(--primary);
+}
+
+.experience-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.experience-date {
+  color: var(--accent);
+  font-size: .9rem;
+}
+
+/* ===============================
+   PROJECTS
+================================ */
+.project img {
+  width: 100%;
+  border-radius: var(--radius);
+  margin-bottom: 15px;
+}
+
+/* ===============================
+   CONTACT
+================================ */
+.contact-section {
+  background: var(--bg-section);
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.contact-info p {
+  margin-bottom: 14px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  background: var(--bg-main);
+  border: 1px solid #2c285a;
+  border-radius: var(--radius);
+  padding: 14px;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* ===============================
+   CONTACT – FINAL POLISH
+================================ */
+.contact-section {
+  background: linear-gradient(
+    to bottom,
+    var(--bg-main),
+    var(--bg-section)
+  );
+}
+
+.contact-info p strong {
+  color: var(--primary-light);
+}
+
+.contact-form input,
+.contact-form textarea {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  box-shadow: 0 0 0 3px rgba(124,108,255,0.25);
+}
+
+.contact-form button {
+  margin-top: 10px;
+}
+
+
+/* ===============================
+   REVEAL ANIMATIONS
+================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 900px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+.hero-title span {
+  position: relative;
+  color: var(--primary);
+  text-shadow:
+    0 0 8px rgba(124,108,255,0.8),
+    0 0 20px rgba(124,108,255,0.6),
+    0 0 40px rgba(124,108,255,0.4);
+  animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% {
+    text-shadow:
+      0 0 8px rgba(124,108,255,0.6),
+      0 0 20px rgba(124,108,255,0.4),
+      0 0 40px rgba(124,108,255,0.2);
+  }
+  50% {
+    text-shadow:
+      0 0 14px rgba(124,108,255,1),
+      0 0 30px rgba(124,108,255,0.8),
+      0 0 60px rgba(124,108,255,0.6);
+  }
+}
+.hero-title span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  opacity: 0.6;
+}
+
+/* ===============================
+   PROJECTS – HOVER PREMIUM
+================================ */
+.project {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.project img {
+  transition: transform 0.6s ease;
+}
+
+.project::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.7),
+    rgba(0,0,0,0.2),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.project a {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+}
+
+.project:hover::after {
+  opacity: 1;
+}
+
+.project:hover img {
+  transform: scale(1.08);
+}
+
+.project:hover a {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project:hover {
+  transform: translateY(-6px);
+}
+/* ===============================
+   LOADER
+================================ */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--primary), transparent 70%);
+  animation: loaderPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes loaderPulse {
+  0%,100% { transform: scale(0.8); opacity: 0.6; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+
+/* ===============================
+   EXPERIENCE – TIMELINE
+================================ */
+.experience-list {
+  position: relative;
+  padding-left: 40px;
+}
+
+.experience-list::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10px;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--primary),
+    transparent
+  );
+}
+
+.experience-item {
+  position: relative;
+}
+
+.experience-item::before {
+  content: "";
+  position: absolute;
+  left: -38px;
+  top: 30px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 12px rgba(124,108,255,0.8);
+}
+
+/* ===============================
+   TRANSITIONS ENTRE SECTIONS
+================================ */
+.section {
+  position: relative;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--bg-main)
+  );
+  pointer-events: none;
+}
+
+
+/* ===============================
+   STATS / COUNTERS
+================================ */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 40px;
+  text-align: center;
+}
+
+.stat span {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.stat p {
+  margin-top: 10px;
+  color: var(--text-muted);
+}
+
+
+/* ===============================
+   PROJECT LINKS (CLEAN & FLEX)
+================================ */
+.project-links {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+  z-index: 2;
+}
+
+.project-links a {
+  padding: 8px 14px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.project-links a:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+.project-links .coming-soon {
+  padding: 8px 14px;
+  background: rgba(255,255,255,0.15);
+  color: var(--text-muted);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* Reveal on hover */
+.project:hover .project-links {
+  opacity: 1;
+  transform: translateY(0);
+}
